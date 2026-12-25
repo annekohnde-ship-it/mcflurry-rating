@@ -67,7 +67,7 @@ export async function extract(file, mime) {
   const buf = await readFile(file)
   if (mime === 'application/pdf') {
     try {
-      const pdf = await getDocumentProxy(new Uint8Array(buf))
+      const pdf = await getDocumentProxy(new Uint8Array(buf), { verbosity: 0 }) // keine harmlosen Schriftart-Warnungen
       const { text } = await extractText(pdf, { mergePages: false })
       return text.map((t, i) => ({ page: i + 1, label: `Seite ${i + 1}`, text: t.trim() }))
     } catch (e) {
