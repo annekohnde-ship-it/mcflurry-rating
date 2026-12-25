@@ -16,6 +16,10 @@ npm start                # http://localhost:3000
 
 Entwicklung: `npm run dev` (Vite auf Port 5173, im WLAN auch vom Handy erreichbar). Prüfen: `npm test`, `npm run lint`.
 
+### KI ausprobieren
+
+`npm run ki-test` schickt ein kurzes Beispielskript und eine Beispielklausur an die echte KI und zeigt alle Fragen mit Lösungen. Eigene Dateien: `npm run ki-test -- mein-skript.pdf meine-altklausur.pdf`. Der Test kostet Geld auf dem Konto des API-Schlüssels. Die automatischen Tests (`npm test`) benutzen dagegen einen nachgebauten KI-Server und sagen nichts über die Qualität der Fragen aus.
+
 ## Online stellen
 
 Die App ist ein Node-Server mit SQLite-Datei und braucht eine **dauerhafte Festplatte**. Geeignet sind Render, Railway, Fly.io oder ein eigener Server, jeweils mit dem `Dockerfile` und einem Volume auf `/data`. Vercel und Netlify eignen sich nicht, dort gehen Dateien verloren.
